@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import ReviewCarousel from '../components/ReviewCarousel.astro';
+import PricingTable from '../components/PricingTable.astro';
+import BeforeAfterSlider from '../components/BeforeAfterSlider.jsx';
+import Badge from '../components/Badge.astro';
+
+import servicesData from '../data/services.json';
+import reviews from '../data/reviews.json';
+
+const services = servicesData.slice(0, 6);
+const pricingPlans = [
+  {
+    title: 'Roof Inspection',
+    price: 'Free',
+    description: 'Full roof report, photos, and tailored quote within 24 hours.'
+  },
+  {
+    title: 'Roof Repair',
+    price: 'From $250',
+    description: 'Leak tracing, tile replacement, flashing reseals, rust treatment.'
+  },
+  {
+    title: 'Roof Restoration',
+    price: 'From $3,500',
+    description: 'Pressure clean, repairs, and Dulux Acratex membrane coatings.'
+  }
+];
+
+const beforeAfter = {
+  before: {
+    src: 'https://images.unsplash.com/photo-1635424709845-3a85ad5e1f5e?auto=format&fit=crop&w=1400&q=80',
+    alt: 'Weathered Auckland roof before Apex restoration.'
+  },
+  after: {
+    src: 'https://plus.unsplash.com/premium_photo-1683140940649-71864ae8156e?auto=format&fit=crop&w=1400&q=80',
+    alt: 'Freshly coated roof glowing after restoration.'
+  }
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'RoofingContractor',
+  name: 'Apex Roofing & Restoration',
+  image: 'https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?auto=format&fit=crop&w=1600&q=80',
+  url: 'https://www.apexroofing.co.nz',
+  logo: 'https://www.apexroofing.co.nz/favicon.svg',
+  telephone: '+64 21 555 0912',
+  email: 'info@apexroofing.co.nz',
+  priceRange: '$$',
+  foundingDate: '2012',
+  founder: {
+    '@type': 'Person',
+    name: 'James Carter'
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Mobile roofing service',
+    addressLocality: 'Auckland',
+    addressRegion: 'Auckland',
+    addressCountry: 'NZ'
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Auckland' },
+    { '@type': 'AdministrativeArea', name: 'North Shore' },
+    { '@type': 'AdministrativeArea', name: 'West Auckland' }
+  ],
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday'], opens: '08:00', closes: '14:00' }
+  ],
+  sameAs: [
+    'https://www.facebook.com/apexroofingnz',
+    'https://www.instagram.com/apexroofingnz'
+  ]
+};
+---
+
+<BaseLayout
+  title="Auckland’s Trusted Roofing Experts"
+  description="Apex Roofing & Restoration delivers premium residential and commercial roofing, repairs, restorations, and emergency services across Auckland."
+  structuredData={structuredData}
+>
+  <div class="space-y-16 pb-20 pt-10 sm:space-y-20 sm:pt-16">
+    <div class="px-4 sm:px-6 lg:px-8">
+      <Hero
+        title="Auckland’s Trusted Roofing Experts"
+        subtitle="Free inspections. Fast quotes. Guaranteed workmanship from a family-owned team."
+        primaryCta={{ href: '/contact', label: 'Get a Free Inspection', modal: true }}
+        secondaryCta={{ href: '/pricing', label: 'See Pricing' }}
+        media={{
+          src: 'https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1',
+          alt: 'Apex Roofing crew securing long-run steel roofing panels on a project in Auckland.'
+        }}
+      />
+    </div>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl space-y-8 rounded-3xl border border-slate-200/60 bg-white/85 p-8 shadow-xl shadow-slate-900/5 backdrop-blur">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Badge label="Our Services" />
+            <h2 class="mt-3 text-3xl font-semibold text-ink sm:text-4xl">Roofing expertise for every project</h2>
+            <p class="mt-2 text-base text-muted">
+              From North Shore villas to commercial warehouses, Apex provides tailored roofing solutions backed by transparent communication and premium materials.
+            </p>
+          </div>
+          <a class="text-sm font-semibold text-brand transition hover:text-brand-2" href="/services">View all services →</a>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, index) => (
+            <ServiceCard
+              title={service.name}
+              excerpt={service.excerpt}
+              href={`/services/${service.slug}`}
+              accent={service.slug
+                .replace('roof-installation', 'installation')
+                .replace('repairs-maintenance', 'repairs')
+                .replace('roof-restoration', 'restoration')
+                .replace('gutters-downpipes', 'gutters')
+                .replace('emergency-roofing', 'emergency')
+                .replace('commercial-roofing', 'commercial')}
+              delay={index * 0.08}
+            />
+          ))}
+        </div>
+      </div>
+      <div class="mx-auto mt-8 max-w-6xl overflow-hidden rounded-3xl">
+        <img
+          src="https://plus.unsplash.com/premium_photo-1682617326551-4749611516f6?auto=format&fit=crop&w=1600&q=80"
+          alt="Apex Roofing installation team carrying roof panels across a scaffold."
+          class="h-64 w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl grid gap-10 rounded-3xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/5 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div class="space-y-4">
+          <Badge label="See the difference" />
+          <h2 class="text-3xl font-semibold text-ink sm:text-4xl">Restorations that refresh your roofline</h2>
+          <p class="text-base text-muted">
+            Our restoration crews clean, repair, and coat your roof with high-build membranes designed for Auckland’s coastal conditions. Slide to compare a recent project.
+          </p>
+          <ul class="grid gap-3 text-sm text-muted sm:grid-cols-2">
+            <li class="flex items-center gap-2"><span class="text-brand">✓</span> High-pressure clean and surface prep</li>
+            <li class="flex items-center gap-2"><span class="text-brand">✓</span> Repairs completed before coating</li>
+            <li class="flex items-center gap-2"><span class="text-brand">✓</span> Dulux Acratex membrane system</li>
+            <li class="flex items-center gap-2"><span class="text-brand">✓</span> 10-year workmanship guarantee</li>
+          </ul>
+        </div>
+        <BeforeAfterSlider client:load before={beforeAfter.before} after={beforeAfter.after} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl space-y-8 rounded-3xl border border-slate-200/60 bg-slate-50 p-10 shadow-inner">
+        <div class="space-y-3 text-center">
+          <Badge label="How it works" />
+          <h2 class="text-3xl font-semibold text-ink sm:text-4xl">A clear process from inspection to guarantee</h2>
+          <p class="text-base text-muted">
+            James Carter personally reviews every project plan to ensure workmanship meets our promise: Protecting what matters most, one roof at a time.
+          </p>
+        </div>
+        <ProcessSteps />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl space-y-8 rounded-3xl border border-slate-200 bg-white p-8 shadow-lg shadow-slate-900/5">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Badge label="Transparent pricing" />
+            <h2 class="mt-3 text-3xl font-semibold text-ink sm:text-4xl">Pricing you can trust</h2>
+            <p class="mt-2 text-base text-muted">
+              Every quote includes itemised labour, materials, and allowances so there are no surprises on the day.
+            </p>
+          </div>
+          <a class="text-sm font-semibold text-brand transition hover:text-brand-2" href="/pricing">See full pricing →</a>
+        </div>
+        <PricingTable plans={pricingPlans} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl space-y-6 rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg shadow-slate-900/5">
+        <Badge label="What clients say" />
+        <h2 class="text-3xl font-semibold text-ink sm:text-4xl">Homeowners and businesses across Auckland trust Apex Roofing</h2>
+        <p class="text-base text-muted">
+          Four hundred plus projects delivered since 2012 with a consistent five-star rating for communication, tidiness, and long-lasting results.
+        </p>
+        <ReviewCarousel reviews={reviews} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-6xl gap-6 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg shadow-slate-900/10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="bg-gradient-to-r from-brand to-brand-2 p-8 text-white sm:p-12">
+          <div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+            <div class="space-y-3">
+              <h2 class="text-3xl font-semibold">Get your free inspection today</h2>
+              <p class="text-sm text-white/80">Book a visit and receive a detailed roof condition report with photos and next-step recommendations.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="/contact"
+                data-quote-open
+                class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-brand shadow-lg shadow-brand/30 transition hover:text-brand-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Get a Free Inspection
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="tel:+64215550912"
+                class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/60 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Book a Call
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="hidden overflow-hidden border-l border-slate-200 bg-slate-50/70 lg:block">
+          <img
+            src="https://images.unsplash.com/photo-1605450099279-533bd3ce379a?auto=format&fit=crop&w=1200&q=80"
+            alt="Aerial view of a newly roofed Auckland home at sunset."
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

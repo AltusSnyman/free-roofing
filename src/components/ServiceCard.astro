@@ -1,0 +1,15 @@
+---
+import ServiceCardComponent from './ServiceCard.jsx';
+
+interface Props {
+  title: string;
+  excerpt: string;
+  href: string;
+  accent?: string;
+  delay?: number;
+}
+
+const props = Astro.props as Props;
+---
+
+<ServiceCardComponent client:load {...props} />

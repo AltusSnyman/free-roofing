@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Privacy Policy - Apex Roofing & Restoration'
+};
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Learn how Apex Roofing & Restoration collects, uses, and protects your information when you book roofing services in Auckland."
+  canonical="https://www.apexroofing.co.nz/privacy"
+  structuredData={structuredData}
+>
+  <div class="px-4 pb-20 pt-12 sm:px-6 lg:px-8">
+    <article class="mx-auto max-w-3xl space-y-8 rounded-3xl border border-slate-200 bg-white p-10 shadow-sm shadow-slate-900/5">
+      <header>
+        <h1 class="text-4xl font-semibold text-ink">Privacy Policy</h1>
+        <p class="mt-2 text-sm text-muted">Last updated: {new Date().getFullYear()}</p>
+      </header>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">1. Information we collect</h2>
+        <p>We collect the information you provide when requesting a quote, booking an inspection, or communicating with our team. This includes your name, contact details, service address, project details, and any documents or photos you share.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">2. How we use your information</h2>
+        <ul class="space-y-2">
+          <li>To schedule inspections and deliver roofing services.</li>
+          <li>To prepare quotes, invoices, and project documentation.</li>
+          <li>To provide updates throughout your project.</li>
+          <li>To meet legal and insurance obligations.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">3. Sharing your information</h2>
+        <p>We only share your information with trusted suppliers or subcontractors when required to deliver your project, and with insurers or councils when you authorise us to do so. We never sell personal information.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">4. Data storage & security</h2>
+        <p>Project files are stored securely using modern cloud platforms with access limited to authorised team members. We retain project records for up to seven years to meet warranty and compliance requirements.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">5. Your rights</h2>
+        <p>You can request a copy of your information or ask us to update or delete it, subject to legal obligations. Email <a class="text-brand" href="mailto:info@apexroofing.co.nz">info@apexroofing.co.nz</a> with your request.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">6. Contact us</h2>
+        <p>If you have questions about this policy or how we handle your information, please contact James Carter at <a class="text-brand" href="tel:+64215550912">+64 21 555 0912</a>.</p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

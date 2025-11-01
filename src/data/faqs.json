@@ -1,0 +1,76 @@
+{
+  "general": [
+    {
+      "question": "How soon can you inspect my roof?",
+      "answer": "Free inspections are usually available within 2–3 business days. For emergency situations we can attend within hours."
+    },
+    {
+      "question": "Do you work with insurance claims?",
+      "answer": "Yes. We provide detailed reports, photos, and scope of works to support insurance assessments and work directly with your assessor when required."
+    },
+    {
+      "question": "What guarantees do you offer?",
+      "answer": "All workmanship is guaranteed for 10 years, with material warranties based on the manufacturer—often 15–25 years for metal roofing systems."
+    }
+  ],
+  "roof-installation": [
+    {
+      "question": "What roofing profiles do you install?",
+      "answer": "We supply and install COLORSTEEL® long-run, standing seam, metal tile, and concrete tile systems selected for Auckland conditions."
+    },
+    {
+      "question": "Can you handle building consent?",
+      "answer": "Yes. We manage consent documentation and liaise with council inspectors to keep your project compliant and on schedule."
+    }
+  ],
+  "repairs-maintenance": [
+    {
+      "question": "What does a repair visit include?",
+      "answer": "Every visit includes leak tracing, moisture checks, minor repairs on the spot, and a report with photos and recommendations."
+    },
+    {
+      "question": "Do you offer maintenance plans?",
+      "answer": "We can schedule annual or biannual inspections to monitor wear, clear gutters, and keep warranties intact."
+    }
+  ],
+  "roof-restoration": [
+    {
+      "question": "How long does a restoration take?",
+      "answer": "Most homes are completed in 3–5 days depending on weather. We stage work to keep your property protected throughout."
+    },
+    {
+      "question": "Will you repair damage before coating?",
+      "answer": "Absolutely. We replace cracked tiles, treat rust, and reseal flashings before applying primers and membranes."
+    }
+  ],
+  "gutters-downpipes": [
+    {
+      "question": "Can you install rainwater harvesting?",
+      "answer": "Yes. We configure gutter falls, downpipes, and diverters to connect seamlessly with tanks and filtration systems."
+    },
+    {
+      "question": "Do you remove old gutters?",
+      "answer": "We safely remove and recycle your old gutters and downpipes as part of the project."
+    }
+  ],
+  "emergency-roofing": [
+    {
+      "question": "Do you offer after-hours support?",
+      "answer": "Our emergency hotline operates 24/7 with on-call supervisors ready to dispatch crews across Auckland."
+    },
+    {
+      "question": "Can you work with insurance after emergency repairs?",
+      "answer": "Yes. We document all temporary repairs and provide quotes for permanent solutions to streamline your claim."
+    }
+  ],
+  "commercial-roofing": [
+    {
+      "question": "Do you work on live sites?",
+      "answer": "We stage works to minimise disruption and can operate during evenings or weekends to suit trading hours."
+    },
+    {
+      "question": "What safety measures do you take?",
+      "answer": "Comprehensive site-specific safety plans, edge protection, and inducted crews keep every project compliant."
+    }
+  ]
+}

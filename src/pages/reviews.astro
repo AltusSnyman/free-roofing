@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReviewCarousel from '../components/ReviewCarousel.astro';
+import Badge from '../components/Badge.astro';
+import reviews from '../data/reviews.json';
+
+const aggregateRating = {
+  '@context': 'https://schema.org',
+  '@type': 'AggregateRating',
+  ratingValue: '5.0',
+  bestRating: '5',
+  ratingCount: String(reviews.length),
+  itemReviewed: {
+    '@type': 'RoofingContractor',
+    name: 'Apex Roofing & Restoration',
+    url: 'https://www.apexroofing.co.nz/reviews'
+  }
+};
+
+const reviewStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: reviews.map((review, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Review',
+      reviewBody: review.quote,
+      author: review.name,
+      name: review.title,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: review.rating ?? 5,
+        bestRating: '5'
+      }
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title="Roofing Reviews"
+  description="Hear from homeowners and businesses who trust Apex Roofing & Restoration for installations, repairs, restorations, and commercial projects in Auckland."
+  canonical="https://www.apexroofing.co.nz/reviews"
+  structuredData={[aggregateRating, reviewStructuredData]}
+>
+  <div class="space-y-16 pb-20 pt-12">
+    <header class="px-4 text-center sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <Badge label="Testimonials" />
+        <h1 class="text-4xl font-semibold text-ink sm:text-5xl">Homeowners and businesses across Auckland trust Apex Roofing</h1>
+        <p class="text-base text-muted">
+          "They fixed a leak two other companies missed." That’s the standard we set for every project—clear communication, tidy sites, and results that last.
+        </p>
+        <p class="text-sm font-semibold text-brand">Average rating 5.0 / 5.0 ({reviews.length} reviews)</p>
+      </div>
+    </header>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <ReviewCarousel reviews={reviews} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
+        {reviews.map((review) => (
+          <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/5" aria-label={`Review from ${review.name}`}>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand text-sm font-semibold">
+                {review.name.split(' ').map((part) => part[0]).join('')}
+              </div>
+              <div>
+                <p class="text-base font-semibold text-ink">{review.name}</p>
+                <p class="text-xs uppercase tracking-wide text-muted">{review.location}</p>
+              </div>
+            </div>
+            <h2 class="mt-4 text-lg font-semibold text-ink">{review.title}</h2>
+            <p class="mt-3 text-sm text-muted">“{review.quote}”</p>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wide text-brand">{review.service}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-r from-brand to-brand-2 p-8 text-white shadow-glow sm:p-12">
+        <div class="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
+          <div class="space-y-3">
+            <h2 class="text-3xl font-semibold">Ready for your own five-star experience?</h2>
+            <p class="text-sm text-white/80">Book a free inspection and we’ll show you why Auckland homeowners keep recommending Apex Roofing & Restoration.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="/contact"
+              data-quote-open
+              class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-brand shadow-lg shadow-brand/30 transition hover:text-brand-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Get a Free Inspection
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="tel:+64215550912"
+              class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/60 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Book a Call
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

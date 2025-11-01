@@ -1,0 +1,73 @@
+---
+import PrimaryCTA from './PrimaryCTA.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-slate-50">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-4 lg:px-8">
+    <div class="space-y-4">
+      <h2 class="text-base font-semibold text-ink">Apex Roofing & Restoration</h2>
+      <p class="text-sm text-muted">
+        Protecting What Matters Most — One Roof at a Time. Family-owned and operated by James Carter since 2012.
+      </p>
+      <div class="space-y-2 text-sm text-muted">
+        <a class="block font-semibold text-ink" href="tel:+64215550912">
+          +64 21 555 0912
+        </a>
+        <a class="block" href="mailto:info@apexroofing.co.nz">
+          info@apexroofing.co.nz
+        </a>
+        <p>Auckland, New Zealand</p>
+      </div>
+      <PrimaryCTA href="/contact" label="Request a Fast Quote" variant="solid" dataQuoteOpen class="w-fit" />
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold text-ink">Hours</h3>
+      <dl class="mt-4 space-y-2 text-sm text-muted">
+        <div class="flex justify-between gap-4">
+          <dt>Mon–Fri</dt>
+          <dd>7:00–18:00</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Sat</dt>
+          <dd>8:00–14:00</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>Sun</dt>
+          <dd>Closed</dd>
+        </div>
+      </dl>
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold text-ink">Service Areas</h3>
+      <ul class="mt-4 space-y-2 text-sm text-muted">
+        <li>Auckland Central</li>
+        <li>North Shore</li>
+        <li>East & West Auckland</li>
+        <li>Surrounding suburbs</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-sm font-semibold text-ink">Quick Links</h3>
+      <ul class="mt-4 space-y-2 text-sm text-muted">
+        <li><a class="transition hover:text-brand" href="/services">Services</a></li>
+        <li><a class="transition hover:text-brand" href="/pricing">Pricing</a></li>
+        <li><a class="transition hover:text-brand" href="/reviews">Reviews</a></li>
+        <li><a class="transition hover:text-brand" href="/about">About</a></li>
+        <li><a class="transition hover:text-brand" href="/privacy">Privacy Policy</a></li>
+        <li><a class="transition hover:text-brand" href="/terms">Terms & Conditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-200 bg-white">
+    <div class="mx-auto flex flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
+      <p>© {year} Apex Roofing & Restoration. All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a class="transition hover:text-brand" href="/sitemap.xml">Sitemap</a>
+        <a class="transition hover:text-brand" href="/privacy">Privacy</a>
+        <a class="transition hover:text-brand" href="/terms">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>

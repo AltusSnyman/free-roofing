@@ -1,0 +1,34 @@
+---
+import HeroSection from './HeroSection.jsx';
+import TrustBadges from './TrustBadges.astro';
+
+interface CTA {
+  href: string;
+  label: string;
+  modal?: boolean;
+}
+
+interface Media {
+  src: string;
+  alt?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  primaryCta: CTA;
+  secondaryCta?: CTA;
+  media?: Media;
+}
+
+const props = Astro.props as Props;
+---
+
+<div class="space-y-10">
+  <HeroSection client:load {...props} />
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-5xl">
+      <TrustBadges />
+    </div>
+  </div>
+</div>

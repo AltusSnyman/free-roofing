@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import PricingTable from '../../components/PricingTable.astro';
+import FAQAccordion from '../../components/FAQAccordion.jsx';
+import Badge from '../../components/Badge.astro';
+
+import services from '../../data/services.json';
+import faqs from '../../data/faqs.json';
+
+const servicePricing = [
+  { title: 'Roof Inspection', price: 'Free', description: 'On-site assessment, moisture testing, and written quote.' },
+  { title: 'Roof Repairs', price: 'From $250', description: 'Leak tracing, flashing repairs, tile replacement, rust treatment.' },
+  { title: 'Roof Restoration', price: 'From $3,500', description: 'Clean, repaint, and seal with premium membrane systems.' }
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Apex Roofing & Restoration Services',
+  itemListElement: services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: service.name,
+    url: `https://www.apexroofing.co.nz/services/${service.slug}`
+  }))
+};
+---
+
+<BaseLayout
+  title="Roofing Services in Auckland"
+  description="Explore Apex Roofing & Restoration services: installations, repairs, restorations, gutters, emergency callouts, and commercial roofing across Auckland."
+  structuredData={itemList}
+>
+  <div class="space-y-16 pb-20 pt-12">
+    <header class="px-4 text-center sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <Badge label="Our services" />
+        <h1 class="text-4xl font-semibold text-ink sm:text-5xl">Premium roofing services tailored to Auckland</h1>
+        <p class="text-base text-muted">
+          From free inspections to commercial projects, our team manages everything in-house with guaranteed workmanship and fast communication.
+        </p>
+      </div>
+    </header>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {services.map((service, index) => (
+          <ServiceCard
+            title={service.name}
+            excerpt={`${service.excerpt} ${service.pricing ? service.pricing : ''}`}
+            href={`/services/${service.slug}`}
+            accent={service.slug
+              .replace('roof-installation', 'installation')
+              .replace('repairs-maintenance', 'repairs')
+              .replace('roof-restoration', 'restoration')
+              .replace('gutters-downpipes', 'gutters')
+              .replace('emergency-roofing', 'emergency')
+              .replace('commercial-roofing', 'commercial')}
+            delay={index * 0.06}
+          />
+        ))}
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl space-y-8">
+        <div class="space-y-2 text-center">
+          <Badge label="Starting at" />
+          <h2 class="text-3xl font-semibold text-ink sm:text-4xl">Pricing snapshots</h2>
+          <p class="text-base text-muted">Every project begins with a free inspection and written quote so you always know what’s next.</p>
+        </div>
+        <PricingTable plans={servicePricing} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-6">
+        <div class="space-y-3 text-center">
+          <Badge label="Questions" />
+          <h2 class="text-3xl font-semibold text-ink">Frequently asked</h2>
+          <p class="text-base text-muted">Not sure where to start? These are the questions homeowners ask before we step on site.</p>
+        </div>
+        <FAQAccordion client:load faqs={faqs.general} />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

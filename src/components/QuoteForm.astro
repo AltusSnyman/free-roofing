@@ -1,0 +1,98 @@
+---
+interface Props {
+  formName?: string;
+  variant?: 'default' | 'compact';
+  submitLabel?: string;
+  hiddenFields?: Record<string, string>;
+}
+
+const {
+  formName = 'quote',
+  variant = 'default',
+  submitLabel = 'Request My Quote',
+  hiddenFields = {}
+} = Astro.props;
+
+const fieldSpacing = variant === 'compact' ? 'gap-4' : 'gap-6';
+const labelStyle = 'text-sm font-medium text-ink';
+const inputStyle =
+  'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base shadow-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40';
+---
+
+<form
+  class={`flex flex-col ${fieldSpacing}`}
+  name={formName}
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+>
+  <input type="hidden" name="form-name" value={formName} />
+  {Object.entries(hiddenFields).map(([name, value]) => (
+    <input type="hidden" name={name} value={value} />
+  ))}
+  <div class="hidden">
+    <label>
+      Don’t fill this out if you’re human:
+      <input name="bot-field" />
+    </label>
+  </div>
+  <div class={fieldSpacing === 'gap-6' ? 'grid gap-6 md:grid-cols-2' : 'grid gap-4 md:grid-cols-2'}>
+    <label class={labelStyle}>
+      Full name *
+      <input class={inputStyle} type="text" name="name" required autocomplete="name" />
+    </label>
+    <label class={labelStyle}>
+      Email *
+      <input class={inputStyle} type="email" name="email" required autocomplete="email" />
+    </label>
+  </div>
+  <div class={fieldSpacing === 'gap-6' ? 'grid gap-6 md:grid-cols-2' : 'grid gap-4 md:grid-cols-2'}>
+    <label class={labelStyle}>
+      Phone *
+      <input class={inputStyle} type="tel" name="phone" required autocomplete="tel" />
+    </label>
+    <label class={labelStyle}>
+      Address (optional)
+      <input class={inputStyle} type="text" name="address" autocomplete="street-address" />
+    </label>
+  </div>
+  <label class={labelStyle}>
+    Service type *
+    <select class={`${inputStyle} appearance-none`} name="service" required>
+      <option value="">Select service</option>
+      <option value="Roof Installation">Roof Installation</option>
+      <option value="Roof Repairs & Maintenance">Roof Repairs & Maintenance</option>
+      <option value="Roof Restoration">Roof Restoration</option>
+      <option value="Gutter & Downpipe Replacement">Gutter & Downpipe Replacement</option>
+      <option value="Emergency Roofing">Emergency Roofing</option>
+      <option value="Commercial Roofing">Commercial Roofing</option>
+    </select>
+  </label>
+  <label class={labelStyle}>
+    Tell us about your roof
+    <textarea
+      class={`${inputStyle} min-h-[160px]`}
+      name="message"
+      placeholder="Where is the property located and how can we help?"
+    />
+  </label>
+  <div class="flex items-start gap-3">
+    <input
+      id={`${formName}-consent`}
+      class="mt-1 h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand-2"
+      type="checkbox"
+      name="consent"
+      value="true"
+      required
+    />
+    <label for={`${formName}-consent`} class="text-sm text-muted">
+      I agree to be contacted by Apex Roofing & Restoration regarding my enquiry. Your details are never shared.
+    </label>
+  </div>
+  <button
+    type="submit"
+    class="inline-flex items-center justify-center rounded-2xl bg-brand px-6 py-3 text-base font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+  >
+    {submitLabel}
+  </button>
+</form>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Terms & Conditions - Apex Roofing & Restoration'
+};
+---
+
+<BaseLayout
+  title="Terms & Conditions"
+  description="Read the terms and conditions for working with Apex Roofing & Restoration on roofing projects across Auckland."
+  canonical="https://www.apexroofing.co.nz/terms"
+  structuredData={structuredData}
+>
+  <div class="px-4 pb-20 pt-12 sm:px-6 lg:px-8">
+    <article class="mx-auto max-w-3xl space-y-8 rounded-3xl border border-slate-200 bg-white p-10 shadow-sm shadow-slate-900/5">
+      <header>
+        <h1 class="text-4xl font-semibold text-ink">Terms & Conditions</h1>
+        <p class="mt-2 text-sm text-muted">Last updated: {new Date().getFullYear()}</p>
+      </header>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">1. Quotes & scope</h2>
+        <p>Quotes remain valid for 30 days. Pricing may change if site conditions differ from the initial inspection or if additional work is requested.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">2. Scheduling</h2>
+        <p>We confirm project start dates once scaffolding and materials are booked. Weather delays may shift timelines; we keep you informed throughout.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">3. Payments</h2>
+        <ul class="space-y-2">
+          <li>Residential projects: 10% deposit, progress payments, and balance on completion.</li>
+          <li>Commercial projects: Payment milestones as specified in the contract.</li>
+          <li>Invoices are due within 7 days unless otherwise agreed in writing.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">4. Workmanship guarantee</h2>
+        <p>All workmanship is guaranteed for 10 years. Material warranties are covered by the respective manufacturers and will be provided upon completion.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">5. Site access & safety</h2>
+        <p>Clients agree to provide safe access to the site and notify us of any hazards. Apex Roofing & Restoration maintains SiteSafe certification and comprehensive insurance.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">6. Variations</h2>
+        <p>Any changes to the agreed scope will be documented and priced prior to work commencing. Variations require written approval.</p>
+      </section>
+
+      <section class="space-y-3 text-sm text-muted">
+        <h2 class="text-xl font-semibold text-ink">7. Contact</h2>
+        <p>For questions about these terms, please contact James Carter at <a class="text-brand" href="tel:+64215550912">+64 21 555 0912</a> or <a class="text-brand" href="mailto:info@apexroofing.co.nz">info@apexroofing.co.nz</a>.</p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingTable from '../components/PricingTable.astro';
+import FAQAccordion from '../components/FAQAccordion.jsx';
+import QuoteForm from '../components/QuoteForm.astro';
+import Badge from '../components/Badge.astro';
+import faqs from '../data/faqs.json';
+
+const pricingCards = [
+  { title: 'Roof Inspection', price: 'Free', description: 'Inspection, moisture testing, and a written quote within 24 hours.' },
+  { title: 'Roof Repair', price: 'From $250', description: 'Leak tracing, flashing, tile replacement, and rust treatment.' },
+  { title: 'Full Roof Replacement', price: 'From $9,000', description: 'Metal, tile, or shingle replacements with 10-year workmanship guarantee.' }
+];
+
+const pricingTable = [
+  { service: 'Roof Inspection', price: 'Free', notes: 'Includes full report, photos, and itemised quote.' },
+  { service: 'Roof Repair', price: 'From $250', notes: 'Labour and materials for minor repairs; complex repairs quoted separately.' },
+  { service: 'Full Roof Replacement', price: 'From $9,000', notes: 'Includes scaffold, removal, disposal, and new roofing system.' },
+  { service: 'Roof Restoration', price: 'From $3,500', notes: 'Pressure clean, repairs, primers, and protective coating.' },
+  { service: 'Gutter Replacement', price: 'From $800', notes: 'Removal, disposal, new gutters/downpipes, optional leaf guards.' },
+  { service: 'Emergency Callout', price: '$180', notes: '24/7 response, make-safe, insurer-ready report.' }
+];
+
+const offerCatalog = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Apex Roofing & Restoration Services',
+  provider: {
+    '@type': 'RoofingContractor',
+    name: 'Apex Roofing & Restoration',
+    telephone: '+64 21 555 0912',
+    email: 'info@apexroofing.co.nz',
+    areaServed: 'Auckland, North Shore and surrounding suburbs'
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Roofing Service Pricing',
+    itemListElement: pricingTable.map((item) => ({
+      '@type': 'Offer',
+      price: item.price.replace(/[^0-9.]/g, '') || '0',
+      priceCurrency: 'NZD',
+      description: item.notes,
+      itemOffered: {
+        '@type': 'Service',
+        name: item.service
+      }
+    }))
+  }
+};
+
+const faqStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.general.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title="Roofing Pricing & Packages"
+  description="Transparent roofing pricing from Apex Roofing & Restoration. View pricing for inspections, repairs, replacements, restorations, gutters, and emergency callouts."
+  canonical="https://www.apexroofing.co.nz/pricing"
+  structuredData={[offerCatalog, faqStructuredData]}
+>
+  <div class="space-y-16 pb-20 pt-12">
+    <header class="px-4 text-center sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-4">
+        <Badge label="Pricing" />
+        <h1 class="text-4xl font-semibold text-ink sm:text-5xl">Transparent pricing. Free inspections. Detailed quotes.</h1>
+        <p class="text-base text-muted">
+          Every project begins with a free inspection and itemised quote. No hidden extras—just honest recommendations from Auckland’s roofing specialists.
+        </p>
+      </div>
+    </header>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl space-y-8">
+        <PricingTable plans={pricingCards} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm shadow-slate-900/5">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-muted">
+            <tr>
+              <th scope="col" class="px-6 py-4">Service</th>
+              <th scope="col" class="px-6 py-4">Pricing</th>
+              <th scope="col" class="px-6 py-4">What’s included</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            {pricingTable.map((item) => (
+              <tr class="hover:bg-slate-50/60">
+                <th scope="row" class="px-6 py-4 text-base font-semibold text-ink">{item.service}</th>
+                <td class="px-6 py-4 text-sm font-semibold text-brand">{item.price}</td>
+                <td class="px-6 py-4 text-sm text-muted">{item.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-4xl space-y-6">
+        <div class="space-y-3 text-center">
+          <Badge label="FAQs" />
+          <h2 class="text-3xl font-semibold text-ink sm:text-4xl">Common pricing questions</h2>
+          <p class="text-base text-muted">Can’t find what you need? Send us a message and we’ll prepare a tailored quote within one business day.</p>
+        </div>
+        <FAQAccordion client:load faqs={faqs.general} />
+      </div>
+    </section>
+
+    <section class="px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-5xl space-y-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm shadow-slate-900/5">
+        <h2 class="text-3xl font-semibold text-ink">Request your detailed quote</h2>
+        <p class="text-base text-muted">Share your project details and we’ll confirm a site visit time that suits you.</p>
+        <QuoteForm formName="pricing-quote" hiddenFields={{ source: 'Pricing Page' }} submitLabel="Get My Quote" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>

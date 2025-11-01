@@ -1,0 +1,15 @@
+{
+  "name": "Apex Roofing & Restoration",
+  "short_name": "Apex Roofing",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Apex Roofing & Restoration</title>
+  <defs>
+    <linearGradient id="logoGradient" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M8 34L44 10l28 20 28-20 44 30"
+    fill="none"
+    stroke="url(#logoGradient)"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <text x="8" y="44" fill="#0F172A" font-family="InterVariable, Inter, sans-serif" font-size="14" font-weight="600">
+    Apex Roofing & Restoration
+  </text>
+</svg>

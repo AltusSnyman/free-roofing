@@ -1,0 +1,19 @@
+---
+import ReviewCarouselComponent from './ReviewCarousel.jsx';
+
+interface Review {
+  name: string;
+  location: string;
+  quote: string;
+  rating?: number;
+  service?: string;
+}
+
+interface Props {
+  reviews: Review[];
+}
+
+const { reviews } = Astro.props as Props;
+---
+
+<ReviewCarouselComponent client:load reviews={reviews} />

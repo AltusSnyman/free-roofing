@@ -1,0 +1,182 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/inter';
+
+import Footer from '../components/Footer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  structuredData?: Record<string, any> | Array<Record<string, any>>;
+  pageClass?: string;
+}
+
+const {
+  title,
+  description = 'Apex Roofing & Restoration delivers trusted residential and commercial roofing across Auckland, North Shore, and surrounding suburbs.',
+  canonical,
+  ogImage = 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
+  structuredData = [],
+  pageClass = ''
+} = Astro.props as Props;
+
+const siteName = 'Apex Roofing & Restoration';
+const baseTitle = `${siteName} — Protecting What Matters Most`;
+const pageTitle = title ? `${title} | ${siteName}` : baseTitle;
+const canonicalUrl =
+  canonical ?? new URL(Astro.url.pathname, 'https://www.apexroofing.co.nz').toString();
+const structured = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData
+    ? [structuredData]
+    : [];
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#2563EB" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="generator" content={Astro.generator} />
+    <style>
+      :root {
+        font-family: 'InterVariable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+    </style>
+    {
+      structured.map((schema) => (
+        <script type="application/ld+json">
+          {JSON.stringify(schema)}
+        </script>
+      ))
+    }
+    <!-- Google Analytics placeholder
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXX');
+    </script>
+    -->
+  </head>
+  <body class={`relative min-h-screen bg-white text-ink ${pageClass}`}>
+    <a
+      class="skip-to-content z-[9999] m-3 inline-flex -translate-y-16 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition focus-visible:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-2"
+      href="#main"
+    >
+      Skip to content
+    </a>
+    <div class="relative flex min-h-screen flex-col">
+      <SiteHeader />
+      <main id="main" class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <dialog
+      id="quote-dialog"
+      class="max-h-[90vh] w-full max-w-2xl rounded-3xl border border-white/30 bg-white/95 p-6 backdrop:bg-slate-950/60 backdrop:backdrop-blur"
+    >
+      <div class="flex items-start justify-between gap-8">
+        <div class="space-y-4">
+          <h2 class="text-2xl font-semibold text-ink">Request a Fast Quote</h2>
+          <p class="text-sm text-muted">
+            Tell us about your roof and James Carter’s team will be in touch within one business day.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="rounded-full bg-slate-100 p-2 text-slate-500 transition hover:bg-slate-200 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          data-quote-close
+          aria-label="Close quote form"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="mt-6">
+        <QuoteForm formName="fast-quote" variant="compact" hiddenFields={{ origin: 'modal' }} submitLabel="Send Request" />
+      </div>
+    </dialog>
+    <button
+      type="button"
+      data-quote-open
+      class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white shadow-glow transition hover:bg-brand-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      <span class="inline-flex h-2 w-2 animate-pulse rounded-full bg-white" />
+      Request a Fast Quote
+    </button>
+    <script type="module" set:html={`
+      const dialog = document.getElementById('quote-dialog');
+      const openers = document.querySelectorAll('[data-quote-open]');
+      const closers = document.querySelectorAll('[data-quote-close]');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const openDialog = () => {
+        if (!dialog) return;
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+        dialog.dataset.open = 'true';
+        if (!prefersReducedMotion) {
+          dialog.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'translateY(0)' }], {
+            duration: 200,
+            easing: 'ease-out'
+          });
+        }
+        const firstInput = dialog.querySelector('input, textarea, select, button');
+        firstInput?.focus({ preventScroll: true });
+      };
+
+      const closeDialog = () => {
+        if (!dialog) return;
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      };
+
+      openers.forEach((trigger) =>
+        trigger.addEventListener('click', (event) => {
+          event.preventDefault();
+          openDialog();
+        })
+      );
+      closers.forEach((trigger) => trigger.addEventListener('click', closeDialog));
+      dialog?.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog();
+      });
+      dialog?.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target === dialog) {
+          closeDialog();
+        }
+      });
+    `}></script>
+  </body>
+</html>

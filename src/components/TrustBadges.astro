@@ -1,0 +1,23 @@
+---
+const badges = [
+  { title: 'Licensed & Insured', description: 'Registered Auckland roofing professionals.' },
+  { title: 'Workmanship Guarantee', description: '10-year cover on every installation.' },
+  { title: 'Local Materials', description: 'Sourced from trusted NZ suppliers.' }
+];
+---
+
+<div class="grid gap-4 sm:grid-cols-3">
+  {badges.map((badge) => (
+    <div class="rounded-2xl border border-white/40 bg-white/70 p-4 shadow-sm shadow-slate-900/5 backdrop-blur">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand/10 text-brand">
+          ✓
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">{badge.title}</p>
+          <p class="text-xs text-muted">{badge.description}</p>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

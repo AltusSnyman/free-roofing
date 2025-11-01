@@ -1,0 +1,27 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  variant?: 'solid' | 'outline';
+  class?: string;
+  dataQuoteOpen?: boolean;
+}
+
+const { href = '#', label, variant = 'solid', class: className = '', dataQuoteOpen = false } = Astro.props as Props;
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+const variantClasses =
+  variant === 'outline'
+    ? 'border border-brand text-brand hover:border-brand-2 hover:text-brand-2'
+    : 'bg-brand text-white shadow-lg shadow-brand/30 hover:bg-brand-2';
+---
+
+<a
+  href={href}
+  class={`${baseClasses} ${variantClasses} ${className}`}
+  {...(dataQuoteOpen ? { 'data-quote-open': true } : {})}
+>
+  <span>{label}</span>
+  <span aria-hidden="true">→</span>
+</a>

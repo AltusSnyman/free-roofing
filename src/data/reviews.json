@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Mark T.",
+    "location": "North Shore",
+    "title": "Leak Fixed First Time",
+    "quote": "They fixed a leak two other companies missed. On time, honest, highly recommend.",
+    "rating": 5,
+    "service": "Roof Repairs"
+  },
+  {
+    "name": "Sarah L.",
+    "location": "Henderson",
+    "title": "Roof Looks Brand New",
+    "quote": "Restoration made our roof look brand new. Friendly and professional.",
+    "rating": 5,
+    "service": "Roof Restoration"
+  },
+  {
+    "name": "Jason P.",
+    "location": "Albany",
+    "title": "New Steel Roof",
+    "quote": "New steel roof, great comms and quality. Would use again.",
+    "rating": 5,
+    "service": "Roof Installation"
+  },
+  {
+    "name": "Rachel D.",
+    "location": "Mt Eden",
+    "title": "Clear Quote, Spotless Cleanup",
+    "quote": "Clear quote, finished early, spotless cleanup. 10/10.",
+    "rating": 5,
+    "service": "Roof Replacement"
+  }
+]

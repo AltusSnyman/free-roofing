@@ -1,0 +1,105 @@
+---
+import Logo from './Logo.svg?component';
+import PrimaryCTA from './PrimaryCTA.astro';
+
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/reviews', label: 'Reviews' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' }
+];
+
+const { pathname } = Astro.url;
+const isActive = (href: string) =>
+  pathname === href ||
+  (href !== '/' && pathname.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/30 bg-white/80 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center gap-3 text-left" aria-label="Apex Roofing & Restoration home">
+      <Logo class="h-10 w-auto" />
+    </a>
+    <nav class="hidden items-center gap-6 text-sm font-semibold text-muted md:flex">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class={`relative px-1 py-1 transition hover:text-brand ${isActive(href) ? 'text-ink' : ''}`}
+        >
+          {label}
+          {isActive(href) && (
+            <span class="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-brand" aria-hidden="true" />
+          )}
+        </a>
+      ))}
+    </nav>
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href="tel:+64215550912"
+        class="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <span aria-hidden="true">📞</span>
+        Book a Call
+      </a>
+      <PrimaryCTA href="/contact" label="Get a Free Inspection" variant="solid" dataQuoteOpen />
+    </div>
+    <button
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-ink shadow-sm transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-nav-toggle
+    >
+      <span class="sr-only">Toggle navigation</span>
+      ☰
+    </button>
+  </div>
+  <div
+    id="mobile-nav"
+    class="relative border-t border-slate-200 bg-white/95 px-4 pb-6 pt-2 shadow-lg shadow-slate-900/5 md:hidden"
+    hidden
+  >
+    <nav class="flex flex-col gap-3 text-sm font-semibold text-ink">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class={`rounded-xl px-3 py-2 transition hover:bg-slate-100 ${isActive(href) ? 'bg-slate-100 text-brand' : ''}`}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4 flex flex-col gap-3">
+      <a
+        href="tel:+64215550912"
+        class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition hover:border-brand hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <span aria-hidden="true">📞</span>
+        Book a Call
+      </a>
+      <PrimaryCTA href="/contact" label="Get a Free Inspection" variant="solid" dataQuoteOpen class="w-full" />
+    </div>
+  </div>
+  <script type="module" set:html={`
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const panel = document.getElementById('mobile-nav');
+    if (toggle && panel) {
+      toggle.addEventListener('click', () => {
+        const isOpen = panel.hasAttribute('data-open');
+        if (isOpen) {
+          panel.hidden = true;
+          panel.removeAttribute('data-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.textContent = '☰';
+        } else {
+          panel.hidden = false;
+          panel.setAttribute('data-open', 'true');
+          toggle.setAttribute('aria-expanded', 'true');
+          toggle.textContent = '✕';
+        }
+      });
+    }
+  `}></script>
+</header>
